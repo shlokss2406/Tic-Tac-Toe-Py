@@ -25,6 +25,19 @@ def Is_Full(board):
     return True
 
 
+def call_comp(board):
+    for row in range(3):
+        for col in range(3):
+            if board[row][col] == " ":
+                board[row][col] = "O"
+                return
+     
+
+#    fill_input(board, intake, "O")
+
+
+
+
 board = [
     [" ", " ", " "],
     [" ", " ", " "],
@@ -37,9 +50,18 @@ show_board(board)
 
 while True:
     intake = input("\n Input: ")
+    i = int(intake[1])
+    j = int(intake[2])
+    if board[i][j] != " ":
+        print("ALREADY TAKEN!!")
+        continue
+    
     fill_input(board, intake, "X")
     show_board(board)
 
+    print("\n\nOpponents Turn: \n")
+    call_comp(board)
+    show_board(board)
 
     if Is_Full(board) or Is_Win(board):
         break
